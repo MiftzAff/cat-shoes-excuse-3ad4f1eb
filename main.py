@@ -1,10 +1,19 @@
+"""Write the cat-on-shoes excuse to /output/entry.txt."""
+
 import os
-LINE = "Sorry I'm late — my cat has been asleep in my shoes for 20 minutes, warming them and staring me down, and legally that makes them hers now."
-def main():
-    out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(out, 0o644)
-    print(LINE)
+
+ENTRY = (
+    "Sorry I'm late — my cat is asleep on my shoes, and under house law "
+    "moving her would make me the villain."
+)
+
+
+def main() -> None:
+    output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
+    with open(output, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+
+
 if __name__ == "__main__":
     main()
